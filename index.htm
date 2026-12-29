@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIRA STORE | متجر سِرَ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* شاشة البداية */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: introOut 0.8s ease 4.2s forwards;
+}
+
+.intro h1 {
+  font-size: 22px;
+  letter-spacing: 5px;
+  animation: logoGrow 4s ease forwards;
+}
+
+@keyframes logoGrow {
+  0% {transform: scale(.3); opacity: 0;}
+  25% {opacity: 1;}
+  100% {transform: scale(3); opacity: 1;}
+}
+
+@keyframes introOut {
+  to {opacity: 0; visibility: hidden;}
+}
+
+/* رأس المتجر */
+header {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252525;
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.cart-button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+/* الواجهة */
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  animation: appear 1.5s ease;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(25px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* الأقسام */
+.section {
+  padding: 25px 6% 50px;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 25px;
+  border-right: 4px solid white;
+  padding-right: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+  text-align: center;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  border-color: white;
+}
+
+.product-image {
+  height: 170px;
+  background: linear-gradient(135deg,#222,#080808);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 53px;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.product h3 {
+  margin-bottom: 13px;
+  font-size: 19px;
+}
+
+.product button {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: none;
+  border-radius: 8px;
+  color: black;
+  font-weight: bold;
+}
+
+/* النافذة */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 100;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 430px;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 17px;
+  padding: 25px;
+  text-align: center;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.option {
+  width: 100%;
+  padding: 17px;
+  margin: 7px 0;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.option:hover {
+  background: white;
+  color: black;
+}
+
+.close {
+  margin-top: 15px;
+  color: #aaa;
+  background: transparent;
+  border: none;
+}
+
+/* السلة */
+.cart-list {
+  text-align: right;
+  margin: 15px 0;
+}
+
+.cart-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.remove {
+  background: transparent;
+  color: #aaa;
+  border: none;
+}
+
+.whatsapp {
+  width: 100%;
+  background: white;
+  color: black;
+  border: none;
+  padding: 15px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+  border-top: 1px solid #222;
+}
+
+@media(max-width:650px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .product-image {
+    height: 125px;
+    font-size: 40px;
+  }
+  .product-info {
+    padding: 12px;
+  }
+  .product h3 {
+    font-size: 15px;
+  }
+  .hero h2 {
+    font-size: 30px;
+  }
+}
+
+@media(min-width:1000px) {
+  .products {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- بداية الموقع -->
+<div class="intro" id="intro">
+  <h1>سِرَ</h1>
+</div>
+
+<header>
+  <div class="logo">SIRA</div>
+  <button class="cart-button" onclick="openCart()">
+    🛒 السلة (<span id="count">0</span>)
+  </button>
+</header>
+
+<div class="hero">
+  <h2>مرحباً بك في متجر سِرَ</h2>
+  <p>عالم الألعاب والترفيه في مكان واحد.</p>
+</div>
+
+<!-- قسم المشاهدة -->
+<section class="section">
+  <h2 class="section-title">منصات المشاهدة</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="product-image">N</div>
+      <div class="product-info">
+        <h3>Netflix</h3>
+        <button onclick="streamProduct('نتفليكس')">عرض المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">SH</div>
+      <div class="product-info">
+        <h3>Shahid</h3>
+        <button onclick="streamProduct('شاهد')">عرض المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">D+</div>
+      <div class="product-info">
+        <h3>Disney+</h3>
+        <button onclick="streamProduct('ديزني بلس')">عرض المنتجات</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- قسم الألعاب -->
+<section class="section">
+  <h2 class="section-title">عالم الألعاب</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="product-image">🎮</div>
+      <div class="product-info">
+        <h3>Fortnite</h3>
+        <button onclick="gameProduct('فورت نايت')">استكشف المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">🔥</div>
+      <div class="product-info">
+        <h3>Free Fire</h3>
+        <button onclick="gameProduct('فري فاير')">استكشف المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">PUBG</div>
+      <div class="product-info">
+        <h3>PUBG Mobile</h3>
+        <button onclick="gameProduct('ببجي')">استكشف المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">COD</div>
+      <div class="product-info">
+        <h3>Call of Duty</h3>
+        <button onclick="gameProduct('كود أوف ديوتي')">استكشف المنتجات</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">⚡</div>
+      <div class="product-info">
+        <h3>Blood Strike</h3>
+        <button onclick="gameProduct('بلود سترايك')">استكشف المنتجات</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- نافذة الخيارات -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <div id="modalOptions"></div>
+    <button class="close" onclick="closeModal()">إغلاق ✕</button>
+  </div>
+</div>
+
+<!-- نافذة السلة -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <h2>🛒 سلة مشترياتك</h2>
+    <div class="cart-list" id="cartList"></div>
+    <button class="whatsapp" onclick="sendWhatsApp()">
+      إتمام الطلب عبر واتساب
+    </button>
+    <button class="close" onclick="closeCart()">إغلاق ✕</button>
+  </div>
+</div>
+
+<footer>
+  <h3>SIRA STORE</h3>
+  <p>جميع الحقوق محفوظة © متجر سِرَ 2026</p>
+</footer>
+
+<script>
+let cart = [];
+
+const modal = document.getElementById("modal");
+
+function showOptions(title, options) {
+  document.getElementById("modalTitle").innerText = title;
+  const box = document.getElementById("modalOptions");
+  box.innerHTML = "";
+
+  options.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = item;
+    btn.onclick = () => addToCart(title + " - " + item);
+    box.appendChild(btn);
+  });
+
+  modal.style.display = "flex";
+}
+
+function gameProduct(game) {
+  showOptions(game, [
+    "حسابات " + game,
+    "شحن " + game
+  ]);
+}
+
+function streamProduct(service) {
+  showOptions(service, [
+    "اشتراك " + service + " - شهر",
+    "اشتراك " + service + " - 3 أشهر",
+    "اشتراك " + service + " - سنة"
+  ]);
+}
+
+function addToCart(product) {
+  cart.push(product);
+  updateCart();
+  closeModal();
+  alert("تمت إضافة المنتج إلى السلة 🛒");
+}
+
+function updateCart() {
+  document.getElementById("count").innerText = cart.length;
+}
+
+function openCart() {
+  const list = document.getElementById("cartList");
+  list.innerHTML = "";
+
+  if (cart.length === 0) {
+    list.innerHTML = "<p>السلة فارغة حالياً</p>";
+  }
+
+  cart.forEach((item,index) => {
+    const div = document.createElement("div");
+    div.className = "cart-item";
+
+    const name = document.createElement("span");
+    name.innerText = item;
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.innerText = "حذف ✕";
+    remove.onclick = () => {
+      cart.splice(index,1);
+      updateCart();
+      openCart();
+    };
+
+    div.appendChild(name);
+    div.appendChild(remove);
+    list.appendChild(div);
+  });
+
+  document.getElementById("cartModal").style.display = "flex";
+}
+
+function closeCart() {
+  document.getElementById("cartModal").style.display = "none";
+}
+
+function closeModal() {
+  modal.style.display = "none";
+}
+
+function sendWhatsApp() {
+  if (cart.length === 0) {
+    alert("السلة فارغة!");
+    return;
+  }
+
+  const message =
+    "السلام عليكم، أريد طلب المنتجات التالية من متجر سِرَ:\n\n" +
+    cart.map((item,i) => (i+1) + "- " + item).join("\n") +
+    "\n\nأرجو تأكيد الطلب والسعر.";
+
+  const phone = "966592455914";
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+// إخفاء شاشة البداية بعد خمس ثوانٍ
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+}, 5000);
+</script>
+
+</body>
+</html>
